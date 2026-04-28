@@ -1,9 +1,20 @@
-// Было:
-const port = 3000;
-app.listen(port);
-
-// Стало:
+const express = require('express');
+const app = express();
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-    console.log(`Сервер запущен на порту ${PORT}`);
+
+app.get('/', (req, res) => {
+    res.json({
+        message: 'CI/CD Pipeline работает!',
+        status: 'success'
+    });
 });
+
+app.get('/health', (req, res) => {
+    res.json({ status: 'ok' });
+});
+
+app.listen(PORT, () => {
+    console.log(`🚀 Сервер запущен на порту ${PORT}`);
+});
+
+module.exports = app;
