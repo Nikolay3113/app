@@ -1,0 +1,34 @@
+name: CI/CD Pipeline with Tests
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Получение кода
+      uses: actions/checkout@v4
+
+    - name: Настройка Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Установка зависимостей
+      run: npm install
+
+    - name: ЗАПУСК ТЕСТОВ (критический шаг)
+      run: npm test
+      # Если тесты не пройдут - pipeline остановится
+
+    - name: Сборка приложения
+      run: npm run build
+
+    - name: Сборка Docker образа
+      run: docker build -t my-app .
+
+    - name: Деплой
+      run: echo "Деплой будет здесь"
